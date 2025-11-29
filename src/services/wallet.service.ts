@@ -30,12 +30,18 @@ export class WalletService {
         },
       };
     } catch (error) {
-      logger.error('Failed to get balance', { userId, error: (error as Error).message });
+      const errorMessage = (error as Error).message;
+      const errorStack = (error as Error).stack;
+      logger.error('Failed to get balance', { 
+        userId, 
+        error: errorMessage,
+        stack: errorStack 
+      });
       return {
         success: false,
         error: {
           code: 'BALANCE_FETCH_FAILED',
-          message: 'Failed to retrieve wallet balance',
+          message: `Failed to retrieve wallet balance: ${errorMessage}`,
         },
       };
     }

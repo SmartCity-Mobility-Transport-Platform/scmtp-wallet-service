@@ -131,23 +131,28 @@ async function rollbackMigrations(): Promise<void> {
   logger.info('All rollbacks completed');
 }
 
-// CLI execution
-const command = process.argv[2];
+// CLI execution - only run if explicitly called via CLI
+// This prevents the pool from being closed when the module is imported
+// To run migrations via CLI: ts-node src/database/migrate.ts [up|down]
+if (process.argv[1] && process.argv[1].includes('migrate') && process.argv.length > 2) {
+  const command = process.argv[2];
 
-(async () => {
-  try {
-    if (command === 'down') {
-      await rollbackMigrations();
-    } else {
-      await runMigrations();
+  (async () => {
+    try {
+      if (command === 'down') {
+        await rollbackMigrations();
+      } else {
+        await runMigrations();
+      }
+    } catch (error) {
+      logger.error('Migration error', { error: (error as Error).message });
+      process.exit(1);
+    } finally {
+      // Only close pool when running as CLI script
+      await pool.end();
     }
-  } catch (error) {
-    logger.error('Migration error', { error: (error as Error).message });
-    process.exit(1);
-  } finally {
-    await pool.end();
-  }
-})();
+  })();
+}
 
 export { runMigrations, rollbackMigrations };
 

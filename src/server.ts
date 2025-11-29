@@ -27,10 +27,12 @@ async function startServer(): Promise<void> {
     if (config.nodeEnv !== 'production') {
       logger.info('Running database migrations...');
       try {
-        // Note: migrations are run separately to avoid circular dependency
-        // In production, run migrations as a separate job before deployment
+        await runMigrations();
+        logger.info('Database migrations completed');
       } catch (migrationError) {
-        logger.warn('Migration warning', { error: (migrationError as Error).message });
+        logger.error('Migration failed', { error: (migrationError as Error).message });
+        // Don't fail startup if migrations fail - might be because tables already exist
+        // In production, run migrations as a separate job before deployment
       }
     }
 

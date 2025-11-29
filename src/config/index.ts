@@ -5,16 +5,16 @@ dotenv.config();
 export const config = {
   // Server
   nodeEnv: process.env.NODE_ENV || 'development',
-  port: parseInt(process.env.PORT || '3004', 10),
+  port: parseInt(process.env.PORT || '3003', 10),
   serviceName: process.env.SERVICE_NAME || 'scmtp-wallet-service',
 
   // Database
   database: {
     host: process.env.DB_HOST || 'localhost',
-    port: parseInt(process.env.DB_PORT || '5432', 10),
+    port: parseInt(process.env.DB_PORT || '5435', 10),
     name: process.env.DB_NAME || 'wallet_service_db',
-    user: process.env.DB_USER || 'postgres',
-    password: process.env.DB_PASSWORD || 'postgres',
+    user: process.env.DB_USER || 'scmtp',
+    password: process.env.DB_PASSWORD || 'scmtp',
   },
 
   // Kafka
