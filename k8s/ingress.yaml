@@ -1,0 +1,49 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wallet-service
+  namespace: scmtp
+  labels:
+    app: wallet-service
+    app.kubernetes.io/name: wallet-service
+    app.kubernetes.io/component: ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+    # Rate limiting
+    nginx.ingress.kubernetes.io/limit-rps: "100"
+    nginx.ingress.kubernetes.io/limit-connections: "50"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: api.scmtp.local
+      http:
+        paths:
+          - path: /api/wallet(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: wallet-service
+                port:
+                  number: 80
+    # Alternative: Direct access without API prefix (for internal services)
+    - host: wallet.scmtp.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wallet-service
+                port:
+                  number: 80
+  # TLS configuration (uncomment for production)
+  # tls:
+  #   - hosts:
+  #       - api.scmtp.local
+  #       - wallet.scmtp.local
+  #     secretName: scmtp-tls-secret
+

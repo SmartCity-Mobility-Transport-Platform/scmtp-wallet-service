@@ -1,0 +1,47 @@
+# Dependencies
+node_modules
+npm-debug.log
+
+# Build output
+dist
+
+# Development files
+.git
+.gitignore
+.env
+.env.*
+*.md
+Makefile
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Testing
+coverage
+.nyc_output
+*.test.ts
+*.spec.ts
+jest.config.js
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.docker
+
+# Kubernetes
+k8s
+
+# Documentation
+docs
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scmtp
+  labels:
+    name: scmtp
+    app.kubernetes.io/name: scmtp
+    app.kubernetes.io/part-of: scmtp
+
